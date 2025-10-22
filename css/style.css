@@ -1,0 +1,309 @@
+/* Estilos personalizados para Guardián de Cierre */
+
+:root {
+    --primary-green: #059669;
+    --secondary-blue: #2563eb;
+    --warning-yellow: #d97706;
+    --danger-red: #dc2626;
+    --gray-bg: #f9fafb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--gray-bg);
+    line-height: 1.6;
+}
+
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Animaciones personalizadas */
+@keyframes pulse-alert {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilos para alertas */
+.alert {
+    animation: slide-in 0.3s ease-out;
+    border-left: 4px solid;
+}
+
+.alert-danger {
+    background-color: #fef2f2;
+    border-color: var(--danger-red);
+    color: #991b1b;
+}
+
+.alert-warning {
+    background-color: #fffbeb;
+    border-color: var(--warning-yellow);
+    color: #92400e;
+}
+
+.alert-success {
+    background-color: #f0fdf4;
+    border-color: var(--primary-green);
+    color: #166534;
+}
+
+.alert-info {
+    background-color: #eff6ff;
+    border-color: var(--secondary-blue);
+    color: #1e40af;
+}
+
+.alert.pulse {
+    animation: pulse-alert 1.5s infinite;
+}
+
+/* Estilos para gráficos */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Estilos para botones con estados */
+.btn-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Indicadores de estado */
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-open {
+    background-color: var(--primary-green);
+    box-shadow: 0 0 6px rgba(5, 150, 105, 0.5);
+}
+
+.status-closed {
+    background-color: var(--danger-red);
+    box-shadow: 0 0 6px rgba(220, 38, 38, 0.5);
+}
+
+/* Estilos responsivos adicionales */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .grid {
+        gap: 16px;
+    }
+    
+    .text-2xl {
+        font-size: 1.5rem;
+    }
+}
+
+/* Estilos para tooltips personalizados */
+.tooltip {
+    position: relative;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 1000;
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+}
+
+/* Loader personalizado */
+.loader {
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid var(--primary-green);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Estilos para datos destacados */
+.highlight-value {
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(37, 99, 235, 0.1));
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-weight: 600;
+}
+
+/* Efectos hover mejorados */
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* Estilos para badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.badge-success {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Estilos para el sistema de registro */
+.registration-modal {
+    backdrop-filter: blur(4px);
+}
+
+.registration-form input:focus,
+.registration-form select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.registration-form .required-field::after {
+    content: ' *';
+    color: #ef4444;
+}
+
+.registration-error {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Estilos para el menú de usuario */
+.user-menu-modal {
+    backdrop-filter: blur(4px);
+}
+
+/* Estilos para información del usuario en header */
+#user-info {
+    opacity: 0;
+    animation: fadeInUser 1s ease-out 2s forwards;
+}
+
+@keyframes fadeInUser {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilos para campos de formulario mejorados */
+.form-section {
+    border-left: 3px solid transparent;
+    padding-left: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.form-section:hover {
+    border-left-color: #059669;
+}
+
+.form-section.active {
+    border-left-color: #059669;
+    background-color: rgba(5, 150, 105, 0.02);
+}
+
+/* Estilos para los select personalizados */
+select {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    appearance: none;
+}
+
+/* Estilos para checkboxes personalizados */
+input[type="checkbox"] {
+    accent-color: #059669;
+}
+
+/* Responsive mejoras para el registro */
+@media (max-width: 640px) {
+    .registration-modal .max-w-2xl {
+        margin: 16px;
+        max-height: calc(100vh - 32px);
+    }
+    
+    .registration-form .grid-cols-1.md\\:grid-cols-2 {
+        grid-template-columns: 1fr;
+    }
+    
+    .registration-form .flex-col.sm\\:flex-row {
+        flex-direction: column;
+    }
+}
